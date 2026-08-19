@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمون EPT – ۱۰۰ سوال (پشت سر هم)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .exam-info {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 12px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            font-size: 14px;
+            border: 1px solid #e2e8f0;
+        }
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 30px;
+            height: 8px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .question-area {
+            min-height: 320px;
+            border-radius: 16px;
+            padding: 10px 0;
+            /* چپ‌چین کردن محتوای سوالات */
+            direction: ltr;
+            text-align: left;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            direction: ltr;
+        }
+        .q-number {
+            font-weight: 700;
+            font-size: 18px;
+            color: #2563eb;
+        }
+        .q-type {
+            font-size: 13px;
+            background: #e6edf8;
+            padding: 2px 14px;
+            border-radius: 30px;
+            color: #1e4b8a;
+        }
+        .passage {
+            background: #f1f5f9;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin: 10px 0 18px 0;
+            font-size: 15px;
+            line-height: 1.8;
+            border-left: 4px solid #2563eb;  /* تغییر به چپ */
+            border-right: none;
+            color: #0f172a;
+            direction: ltr;
+            text-align: left;
+        }
+        .passage .blank-highlight {
+            display: inline-block;
+            min-width: 60px;
+            border-bottom: 2px dashed #2563eb;
+            margin: 0 4px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .q-text {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-weight: 500;
+            color: #0f172a;
+            text-align: left;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin-top: 8px;
+            text-align: left;
+        }
+        @media (max-width: 550px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 15px;
+            border: 1px solid transparent;
+            direction: ltr;
+        }
+        .option:hover {
+            background: #eef4ff;
+            border-color: #b9c8e0;
+        }
+        .option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            padding: 4px 0;
+            text-align: left;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            margin: 30px 0 15px;
+            align-items: center;
+        }
+        .btn {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 10px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e293b;
+        }
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            transform: scale(1.02);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-success {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #15803d;
+            border-color: #15803d;
+        }
+        .btn-outline {
+            background: transparent;
+            border-color: #94a3b8;
+        }
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+        .btn-danger {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+            border-color: #b91c1c;
+        }
+        #result-box {
+            display: none;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 20px;
+            padding: 28px 30px;
+            margin: 30px 0 20px;
+            text-align: center;
+        }
+        #result-box .score {
+            font-size: 52px;
+            font-weight: 800;
+            color: #16a34a;
+        }
+        #result-box .detail {
+            font-size: 18px;
+            color: #1e293b;
+            margin-top: 8px;
+        }
+        #result-box .sub-detail {
+            font-size: 15px;
+            color: #475569;
+            margin-top: 4px;
+        }
+        .answer-reveal {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #1e293b;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: 1px solid #d1d9e6;
+            max-height: 450px;
+            overflow-y: auto;
+            text-align: left;  /* چپ‌چین برای پاسخنامه */
+            direction: ltr;
+        }
+        .answer-reveal table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .answer-reveal th {
+            background: #e6edf8;
+            padding: 8px 10px;
+            text-align: center;
+            border: 1px solid #cdd9eb;
+        }
+        .answer-reveal td {
+            padding: 6px 10px;
+            border: 1px solid #cdd9eb;
+            text-align: center;
+        }
+        .answer-reveal .correct {
+            color: #16a34a;
+            font-weight: 700;
+        }
+        .answer-reveal .wrong {
+            color: #dc2626;
+            font-weight: 700;
+        }
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 25px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+            transition: 0.2s;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .scroll-top:hover {
+            transform: scale(1.08);
+            background: #1d4ed8;
+        }
+        .hidden {
+            display: none;
+        }
+        .q-counter {
+            font-size: 15px;
+            color: #475569;
+            font-weight: 500;
+        }
+        /* راست‌چین نگه داشتن عناصر فارسی */
+        .persian-text {
+            direction: rtl;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <h1 class="persian-text">📘 آزمون شبیه‌سازی‌شده EPT</h1>
+    <div class="exam-info persian-text">
+        <div><span>📋 تعداد سوالات:</span> ۱۰۰</div>
+        <div><span>⏱ زمان مجاز:</span> ۱۴۰ دقیقه</div>
+        <div><span>🎯 نمره قبولی:</span> ۵۰ از ۱۰۰</div>
+        <div><span class="badge" style="background:#2563eb;color:#fff;padding:2px 12px;border-radius:30px;">✅ بدون نمره منفی</span></div>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="question-area" class="question-area">
+        <!-- سوال فعلی توسط جاوااسکریپت رندر می‌شود -->
+    </div>
+
+    <div class="btn-group persian-text">
+        <button class="btn btn-outline" onclick="resetExam()">🔄 شروع مجدد</button>
+        <div>
+            <span class="q-counter" id="counterDisplay">۱ از ۱۰۰</span>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>بعدی ➜</button>
+        </div>
+    </div>
+
+    <div id="result-box" class="persian-text">
+        <div class="score" id="finalScore">--</div>
+        <div class="detail" id="resultDetail"></div>
+        <div class="sub-detail" id="resultSub"></div>
+        <div class="answer-reveal" id="answerReveal"></div>
+    </div>
+
+    <div class="footer persian-text">
+        طراحی شده بر اساس ساختار آزمون EPT دانشگاه آزاد · ۱۰۰ سوال چهارگزینه‌ای
+    </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // ============================================================
+    //  داده‌های ۱۰۰ سوال (همانند قبل)
+    // ============================================================
+    const questions = [];
+
+    // ---- بخش ۱: واژگان (۲۵) ----
+    const vocabData = [
+        { q: 'The new policy will _____ significant changes in the company.', opts: ['bring about', 'bring up', 'bring in', 'bring on'], ans: 0 },
+        { q: 'Her _____ remarks during the meeting offended several colleagues.', opts: ['tactful', 'diplomatic', 'blunt', 'subtle'], ans: 2 },
+        { q: 'The scientist\'s _____ research earned her international recognition.', opts: ['pioneering', 'ordinary', 'outdated', 'trivial'], ans: 0 },
+        { q: 'Due to the severe drought, the government imposed _____ on water usage.', opts: ['restrictions', 'permissions', 'exemptions', 'encouragements'], ans: 0 },
+        { q: 'The novel provides a vivid _____ of life in 19th-century London.', opts: ['portrayal', 'disguise', 'distortion', 'neglect'], ans: 0 },
+        { q: 'His _____ attitude towards work made him the most productive employee.', opts: ['lackadaisical', 'diligent', 'nonchalant', 'indifferent'], ans: 1 },
+        { q: 'The two countries signed a _____ to promote cultural exchange.', opts: ['treaty', 'conflict', 'sanction', 'boycott'], ans: 0 },
+        { q: 'The professor\'s lecture was so _____ that many students fell asleep.', opts: ['captivating', 'monotonous', 'stimulating', 'engaging'], ans: 1 },
+        { q: 'The company decided to _____ its operations to three new cities.', opts: ['contract', 'expand', 'reduce', 'eliminate'], ans: 1 },
+        { q: 'Her _____ behavior at the formal dinner embarrassed her family.', opts: ['graceful', 'appropriate', 'unbecoming', 'dignified'], ans: 2 },
+        { q: 'The ancient ruins are a _____ reminder of the civilization that once thrived here.', opts: ['poignant', 'trivial', 'superficial', 'mundane'], ans: 0 },
+        { q: 'The manager tried to _____ the conflict between the two departments.', opts: ['escalate', 'ignite', 'mediate', 'provoke'], ans: 2 },
+        { q: 'The artist\'s work is characterized by its _____ use of color and light.', opts: ['clumsy', 'dull', 'innovative', 'conventional'], ans: 2 },
+        { q: 'The new evidence _____ the suspect\'s alibi.', opts: ['corroborated', 'contradicted', 'undermined', 'refuted'], ans: 0 },
+        { q: 'The city has _____ many changes over the past decade.', opts: ['undergone', 'overcome', 'sustained', 'resisted'], ans: 0 },
+        { q: 'His _____ in the field of robotics is widely acknowledged.', opts: ['ignorance', 'expertise', 'naivety', 'inexperience'], ans: 1 },
+        { q: 'The committee reached a _____ after hours of negotiation.', opts: ['deadlock', 'compromise', 'dispute', 'quarrel'], ans: 1 },
+        { q: 'The medication may cause _____ side effects in some patients.', opts: ['mild', 'severe', 'negligible', 'beneficial'], ans: 1 },
+        { q: 'The author\'s _____ style makes his books accessible to all readers.', opts: ['complex', 'obscure', 'lucid', 'dense'], ans: 2 },
+        { q: 'The union decided to _____ a strike if their demands were not met.', opts: ['call off', 'call for', 'call in', 'call out'], ans: 1 },
+        { q: 'The new smartphone has several _____ features not found in older models.', opts: ['obsolete', 'obsolete', 'novel', 'outdated'], ans: 2 },
+        { q: 'The diplomat\'s speech was _____ and won over the audience.', opts: ['convincing', 'vague', 'ambiguous', 'hesitant'], ans: 0 },
+        { q: 'The economic crisis had a _____ effect on the country\'s currency.', opts: ['negligible', 'profound', 'superficial', 'temporary'], ans: 1 },
+        { q: 'She is known for her _____ approach to problem-solving.', opts: ['rigid', 'inflexible', 'creative', 'conventional'], ans: 2 },
+        { q: 'The government launched a _____ against illegal fishing.', opts: ['campaign', 'retreat', 'surrender', 'withdrawal'], ans: 0 }
+    ];
+    vocabData.forEach((item, idx) => {
+        questions.push({
+            id: idx + 1,
+            section: 'vocab',
+            type: 'واژگان',
+            text: item.q,
+            options: item.opts,
+            answer: item.ans,
+            passage: null
+        });
+    });
+
+    // ---- بخش ۲: گرامر (۴۰) ----
+    const grammarData = [
+        { q: 'She _____ to the market every Friday morning.', opts: ['go', 'goes', 'going', 'went'], ans: 1 },
+        { q: 'If I _____ you, I would accept the offer.', opts: ['am', 'was', 'were', 'had been'], ans: 2 },
+        { q: 'The report _____ by the end of this week.', opts: ['will finish', 'will be finished', 'is finishing', 'has finished'], ans: 1 },
+        { q: 'They _____ in this city since 2010.', opts: ['have lived', 'lived', 'are living', 'live'], ans: 0 },
+        { q: 'The book _____ on the table is mine.', opts: ['lying', 'laying', 'laid', 'lain'], ans: 0 },
+        { q: 'She speaks English _____ than her brother.', opts: ['more fluent', 'fluently', 'more fluently', 'most fluently'], ans: 2 },
+        { q: 'By the time we arrived, the movie _____ already.', opts: ['started', 'was starting', 'has started', 'had started'], ans: 3 },
+        { q: 'The teacher suggested _____ the exercise again.', opts: ['to do', 'doing', 'do', 'did'], ans: 1 },
+        { q: 'Neither the manager nor the employees _____ satisfied with the new policy.', opts: ['is', 'are', 'was', 'has been'], ans: 1 },
+        { q: 'She is the woman _____ won the first prize.', opts: ['who', 'whom', 'which', 'whose'], ans: 0 },
+        { q: 'I would rather you _____ me the truth yesterday.', opts: ['told', 'tell', 'would tell', 'have told'], ans: 0 },
+        { q: 'The new bridge, _____ is very long, connects two islands.', opts: ['that', 'who', 'which', 'whose'], ans: 2 },
+        { q: 'He is looking forward _____ abroad next year.', opts: ['to go', 'to going', 'for going', 'going'], ans: 1 },
+        { q: '_____ his illness, he went to work as usual.', opts: ['Despite', 'Because', 'Although', 'In spite'], ans: 0 },
+        { q: 'The number of applicants _____ increased significantly.', opts: ['have', 'has', 'were', 'are'], ans: 1 },
+        { q: 'She asked me _____ I had seen her keys.', opts: ['that', 'if', 'what', 'which'], ans: 1 },
+        { q: 'The film was _____ boring that I fell asleep.', opts: ['so', 'such', 'too', 'very'], ans: 0 },
+        { q: 'He is used _____ early in the morning.', opts: ['to get up', 'to getting up', 'get up', 'getting up'], ans: 1 },
+        { q: 'They _____ each other for years before they got married.', opts: ['have known', 'had known', 'knew', 'were knowing'], ans: 1 },
+        { q: 'The more you practice, _____ you will become.', opts: ['better', 'the better', 'more better', 'best'], ans: 1 },
+        { q: '_____ the weather was bad, we went for a walk.', opts: ['Although', 'Because', 'Despite', 'In spite'], ans: 0 },
+        { q: 'He is the most brilliant student _____ I have ever taught.', opts: ['who', 'whom', 'that', 'which'], ans: 2 },
+        { q: 'She insisted on _____ to the party alone.', opts: ['go', 'going', 'to go', 'went'], ans: 1 },
+        { q: 'The salary is _____ than I expected.', opts: ['much high', 'more high', 'much higher', 'most high'], ans: 2 },
+        { q: 'The car needs _____ before we go on holiday.', opts: ['to service', 'servicing', 'serviced', 'being serviced'], ans: 1 },
+        { q: 'It was _____ a hot day that we stayed indoors.', opts: ['so', 'such', 'too', 'very'], ans: 1 },
+        { q: 'She _____ be at the office by now; she left two hours ago.', opts: ['can', 'must', 'might', 'could'], ans: 1 },
+        { q: 'The movie, _____ was released last year, won several awards.', opts: ['that', 'what', 'which', 'who'], ans: 2 },
+        { q: 'I wish I _____ more time to spend with my family.', opts: ['have', 'had', 'have had', 'would have'], ans: 1 },
+        { q: 'The committee _____ made a decision yet.', opts: ['has not', 'have not', 'is not', 'are not'], ans: 0 },
+        { q: 'He is the man _____ car was stolen.', opts: ['who', 'whom', 'whose', 'which'], ans: 2 },
+        { q: '_____ the rain, the match was cancelled.', opts: ['Because', 'Due to', 'Although', 'In spite of'], ans: 1 },
+        { q: 'She plays the piano _____ than anyone else in the class.', opts: ['beautiful', 'more beautiful', 'more beautifully', 'most beautifully'], ans: 2 },
+        { q: 'I remember _____ her at the conference last year.', opts: ['to see', 'seeing', 'saw', 'have seen'], ans: 1 },
+        { q: 'The train _____ arrive at 5 PM, but it was delayed.', opts: ['was supposed to', 'supposed to', 'was suppose to', 'suppose to'], ans: 0 },
+        { q: 'You had better _____ your homework before dinner.', opts: ['to finish', 'finish', 'finished', 'finishing'], ans: 1 },
+        { q: 'Neither of the options _____ acceptable to me.', opts: ['are', 'is', 'were', 'have been'], ans: 1 },
+        { q: 'She has been working _____ she graduated from university.', opts: ['for', 'since', 'during', 'from'], ans: 1 },
+        { q: 'The furniture _____ very old and needs replacing.', opts: ['are', 'is', 'were', 'have been'], ans: 1 },
+        { q: 'We would have gone to the beach if it _____ raining.', opts: ['had not been', 'was not', 'were not', 'has not been'], ans: 0 }
+    ];
+    grammarData.forEach((item, idx) => {
+        questions.push({
+            id: 25 + idx + 1,
+            section: 'grammar',
+            type: 'گرامر',
+            text: item.q,
+            options: item.opts,
+            answer: item.ans,
+            passage: null
+        });
+    });
+
+    // ---- بخش ۳: درک مطلب (۲۰ سوال - ۴ متن) ----
+    const readingPassages = [
+        {
+            passage: 'Climate change is one of the most pressing issues of our time. Rising global temperatures have led to more frequent and severe weather events, including hurricanes, droughts, and floods. Scientists agree that human activity, particularly the burning of fossil fuels, is a major contributor to this trend. Governments around the world are implementing policies to reduce carbon emissions and promote renewable energy sources. However, the transition to a sustainable future requires collective effort from individuals, businesses, and governments alike.',
+            questions: [
+                { q: 'What is the main topic of the passage?', opts: ['Economic development', 'Climate change', 'Fossil fuels', 'Renewable energy'], ans: 1 },
+                { q: 'According to the passage, what is a major cause of rising global temperatures?', opts: ['Natural disasters', 'Human activity', 'Ocean currents', 'Solar radiation'], ans: 1 },
+                { q: 'Which of the following is mentioned as a consequence of climate change?', opts: ['Economic growth', 'More frequent weather events', 'Improved agriculture', 'Lower sea levels'], ans: 1 },
+                { q: 'What are governments doing to address the issue?', opts: ['Ignoring the problem', 'Implementing policies', 'Increasing fossil fuel use', 'Reducing renewable energy'], ans: 1 },
+                { q: 'What does the passage suggest about the transition to sustainability?', opts: ['It is solely the responsibility of governments', 'It requires collective effort', 'It is impossible to achieve', 'It has already been completed'], ans: 1 }
+            ]
+        },
+        {
+            passage: 'The human brain is a remarkably complex organ, containing approximately 86 billion neurons. These neurons communicate with each other through electrical and chemical signals, forming intricate networks that underlie all aspects of human cognition, emotion, and behavior. Recent advances in neuroscience have shed light on how the brain processes information, learns, and adapts to new experiences. This phenomenon, known as neuroplasticity, allows the brain to reorganize itself in response to injury or changes in the environment, offering new hope for rehabilitation after brain damage.',
+            questions: [
+                { q: 'Approximately how many neurons does the human brain contain?', opts: ['86 million', '86 billion', '86 trillion', '86 thousand'], ans: 1 },
+                { q: 'How do neurons communicate with each other?', opts: ['Through sound waves', 'Through electrical and chemical signals', 'Through magnetic fields', 'Through optical fibers'], ans: 1 },
+                { q: 'What is neuroplasticity?', opts: ['A type of brain surgery', 'The brain\'s ability to reorganize itself', 'A brain disease', 'A type of neuron'], ans: 1 },
+                { q: 'What does neuroplasticity offer hope for?', opts: ['Preventing aging', 'Rehabilitation after brain damage', 'Improving memory', 'Curing all diseases'], ans: 1 },
+                { q: 'What is the main subject of the passage?', opts: ['Brain diseases', 'The human brain and its functions', 'Neuron communication', 'Cognitive psychology'], ans: 1 }
+            ]
+        },
+        {
+            passage: 'Artificial intelligence (AI) is rapidly transforming various industries, from healthcare to transportation. AI systems can analyze vast amounts of data at incredible speeds, enabling more accurate diagnoses, efficient logistics, and personalized recommendations. However, the widespread adoption of AI also raises ethical concerns, such as job displacement, privacy issues, and algorithmic bias. As AI technology continues to evolve, it is essential for policymakers, technologists, and society to work together to ensure that AI is developed and used responsibly.',
+            questions: [
+                { q: 'What is the main focus of the passage?', opts: ['AI in healthcare', 'The benefits and challenges of AI', 'AI in transportation', 'Algorithmic bias'], ans: 1 },
+                { q: 'What is one benefit of AI mentioned in the passage?', opts: ['Job creation', 'More accurate diagnoses', 'Lower costs', 'Faster internet'], ans: 1 },
+                { q: 'Which of the following is an ethical concern about AI?', opts: ['Increased productivity', 'Algorithmic bias', 'Better recommendations', 'Faster data analysis'], ans: 1 },
+                { q: 'According to the passage, who should work together to ensure responsible AI development?', opts: ['Only technologists', 'Policymakers and technologists', 'Technologists and society', 'Policymakers, technologists, and society'], ans: 3 },
+                { q: 'What is the tone of the passage regarding AI?', opts: ['Pessimistic', 'Neutral and balanced', 'Overly optimistic', 'Dismissive'], ans: 1 }
+            ]
+        },
+        {
+            passage: 'The concept of sustainable development has gained significant attention in recent decades. It refers to meeting the needs of the present without compromising the ability of future generations to meet their own needs. This involves balancing economic growth, social inclusion, and environmental protection. Many countries have adopted sustainable development goals (SDGs) to guide their policies and actions. However, achieving these goals requires fundamental changes in consumption patterns, production methods, and governance structures.',
+            questions: [
+                { q: 'What does sustainable development aim to balance?', opts: ['Economic growth and social inclusion only', 'Economic growth, social inclusion, and environmental protection', 'Environmental protection only', 'Economic growth only'], ans: 1 },
+                { q: 'What are SDGs?', opts: ['Sustainable Development Goals', 'Social Development Guidelines', 'Strategic Development Groups', 'Systematic Development Goals'], ans: 0 },
+                { q: 'What is required to achieve sustainable development goals?', opts: ['Minor adjustments', 'Fundamental changes', 'Technology only', 'Government funding only'], ans: 1 },
+                { q: 'The passage defines sustainable development as meeting the needs of the present without compromising:',
+                  opts: ['Economic growth', 'Future generations', 'Social inclusion', 'Environmental protection'], ans: 1 },
+                { q: 'What is the main message of the passage?', opts: ['Sustainable development is unnecessary', 'Sustainable development requires balanced and fundamental changes', 'Sustainable development is only about the environment', 'Sustainable development has already been achieved'], ans: 1 }
+            ]
+        }
+    ];
+    let readingStartId = 65;
+    readingPassages.forEach(p => {
+        p.questions.forEach(qItem => {
+            questions.push({
+                id: readingStartId++,
+                section: 'reading',
+                type: 'درک مطلب',
+                text: qItem.q,
+                options: qItem.opts,
+                answer: qItem.ans,
+                passage: p.passage
+            });
+        });
+    });
+
+    // ---- بخش ۴: کلوزتست (۱۵ سوال - ۳ متن) ----
+    const clozePassages = [
+        {
+            passage: 'The Internet has revolutionized the way we communicate, work, and live. _____ (1) the past few decades, it has become an integral part of our daily lives. People use it for everything from shopping to education. _____ (2), the rapid growth of the Internet has also brought challenges, such as cybercrime and misinformation. _____ (3), many governments are working to regulate online content. _____ (4), the Internet remains a powerful tool for connecting people across the globe. _____ (5), it is important to use it responsibly.',
+            blanks: [
+                { q: '_____ (1)', opts: ['In', 'On', 'At', 'For'], ans: 0 },
+                { q: '_____ (2)', opts: ['Therefore', 'However', 'Furthermore', 'Consequently'], ans: 1 },
+                { q: '_____ (3)', opts: ['In response', 'In addition', 'In contrast', 'In particular'], ans: 0 },
+                { q: '_____ (4)', opts: ['Nevertheless', 'Because', 'Since', 'Unless'], ans: 0 },
+                { q: '_____ (5)', opts: ['Ultimately', 'Initially', 'Previously', 'Occasionally'], ans: 0 }
+            ]
+        },
+        {
+            passage: 'Regular exercise is essential for maintaining good health. It helps to strengthen the heart, improve circulation, and _____ (6) the risk of chronic diseases. _____ (7), exercise has been shown to boost mental health by reducing stress and anxiety. _____ (8) many people know the benefits of exercise, they still do not engage in it regularly. _____ (9), experts recommend at least 150 minutes of moderate exercise per week. _____ (10), even small amounts of physical activity can make a significant difference.',
+            blanks: [
+                { q: '_____ (6)', opts: ['increase', 'reduce', 'maintain', 'ignore'], ans: 1 },
+                { q: '_____ (7)', opts: ['In addition', 'For example', 'In contrast', 'As a result'], ans: 0 },
+                { q: '_____ (8)', opts: ['Although', 'Because', 'Since', 'Unless'], ans: 0 },
+                { q: '_____ (9)', opts: ['Therefore', 'However', 'Furthermore', 'Nevertheless'], ans: 0 },
+                { q: '_____ (10)', opts: ['Moreover', 'Otherwise', 'Instead', 'Meanwhile'], ans: 0 }
+            ]
+        },
+        {
+            passage: 'The importance of early childhood education cannot be overstated. Research has shown that children who _____ (11) quality early education are more likely to succeed academically and socially. _____ (12), early education helps to develop critical thinking and problem-solving skills. _____ (13), it fosters creativity and curiosity. _____ (14) investing in early childhood education is one of the most effective ways to build a strong foundation for lifelong learning. _____ (15), governments should prioritize funding for early education programs.',
+            blanks: [
+                { q: '_____ (11)', opts: ['receive', 'reject', 'avoid', 'neglect'], ans: 0 },
+                { q: '_____ (12)', opts: ['Nevertheless', 'In addition', 'In contrast', 'Consequently'], ans: 1 },
+                { q: '_____ (13)', opts: ['Similarly', 'However', 'Furthermore', 'For instance'], ans: 2 },
+                { q: '_____ (14)', opts: ['Therefore', 'Although', 'Because', 'Unless'], ans: 0 },
+                { q: '_____ (15)', opts: ['Consequently', 'Meanwhile', 'Nevertheless', 'Otherwise'], ans: 0 }
+            ]
+        }
+    ];
+    let clozeStartId = 86;
+    clozePassages.forEach(p => {
+        p.blanks.forEach(b => {
+            questions.push({
+                id: clozeStartId++,
+                section: 'cloze',
+                type: 'کلوزتست',
+                text: b.q,
+                options: b.opts,
+                answer: b.ans,
+                passage: p.passage
+            });
+        });
+    });
+
+    // ============================================================
+    //  متغیرهای وضعیت آزمون
+    // ============================================================
+    let currentIndex = 0;
+    const totalQuestions = questions.length;
+    const userAnswers = new Array(totalQuestions).fill(-1);
+    let examFinished = false;
+
+    // ============================================================
+    //  توابع رندر و کنترل
+    // ============================================================
+    function renderQuestion(index) {
+        const q = questions[index];
+        const area = document.getElementById('question-area');
+
+        let passageHtml = '';
+        if (q.passage) {
+            let displayPassage = q.passage;
+            if (q.section === 'cloze') {
+                displayPassage = displayPassage.replace(/_____ \(\d+\)/g, match => `<span class="blank-highlight">${match}</span>`);
+            }
+            passageHtml = `<div class="passage">${displayPassage}</div>`;
+        }
+
+        const optLetters = ['A', 'B', 'C', 'D'];
+        let optionsHtml = '';
+        q.options.forEach((opt, oi) => {
+            const checked = (userAnswers[index] === oi) ? 'checked' : '';
+            optionsHtml += `
+                <div class="option">
+                    <input type="radio" name="q${q.id}" value="${oi}" id="q${q.id}_${oi}" ${checked} onchange="onOptionChange(${index}, ${oi})">
+                    <label for="q${q.id}_${oi}"><strong>${optLetters[oi]}.</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        const html = `
+            <div class="q-header">
+                <span class="q-number">سوال ${q.id}</span>
+                <span class="q-type">${q.type}</span>
+            </div>
+            ${passageHtml}
+            <div class="q-text">${q.text}</div>
+            <div class="options">${optionsHtml}</div>
+        `;
+
+        area.innerHTML = html;
+
+        document.getElementById('counterDisplay').textContent = `${index+1} از ${totalQuestions}`;
+        const progress = ((index+1) / totalQuestions) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+
+        const nextBtn = document.getElementById('nextBtn');
+        if (userAnswers[index] !== -1) {
+            nextBtn.disabled = false;
+        } else {
+            nextBtn.disabled = true;
+        }
+
+        if (index === totalQuestions - 1) {
+            nextBtn.textContent = '📨 ارسال آزمون';
+        } else {
+            nextBtn.textContent = 'بعدی ➜';
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onOptionChange(index, value) {
+        userAnswers[index] = value;
+        document.getElementById('nextBtn').disabled = false;
+    }
+
+    function nextQuestion() {
+        if (examFinished) return;
+        const current = currentIndex;
+        if (userAnswers[current] === -1) return;
+
+        if (current === totalQuestions - 1) {
+            finishExam();
+            return;
+        }
+
+        currentIndex++;
+        renderQuestion(currentIndex);
+    }
+
+    function finishExam() {
+        examFinished = true;
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.disabled = true;
+        nextBtn.textContent = 'پایان';
+
+        let correct = 0;
+        const details = [];
+        questions.forEach((q, idx) => {
+            const userAns = userAnswers[idx];
+            const isCorrect = (userAns === q.answer);
+            if (isCorrect) correct++;
+            details.push({
+                id: q.id,
+                type: q.type,
+                userAns: userAns,
+                correctAns: q.answer,
+                isCorrect: isCorrect,
+                text: q.text.substring(0, 50) + (q.text.length > 50 ? '...' : '')
+            });
+        });
+
+        const score = Math.round((correct / totalQuestions) * 100);
+        const passed = score >= 50;
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        document.getElementById('finalScore').textContent = score + ' از ۱۰۰';
+        document.getElementById('resultDetail').innerHTML = `
+            <span style="font-size:20px;">${passed ? '✅ قبول شدید!' : '❌ نیاز به تلاش بیشتر'}</span>
+            <br>
+            <span style="font-size:16px;color:#475569;">${correct} پاسخ صحیح از ${totalQuestions} سوال</span>
+        `;
+        document.getElementById('resultSub').textContent = `نمره قبولی: ۵۰ از ۱۰۰`;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let tableHtml = `
+            <table>
+                <tr><th>#</th><th>نوع</th><th>سوال</th><th>پاسخ شما</th><th>پاسخ صحیح</th><th>نتیجه</th></tr>
+        `;
+        details.forEach(d => {
+            const userLetter = d.userAns >= 0 ? letters[d.userAns] : '—';
+            const correctLetter = letters[d.correctAns];
+            const status = d.isCorrect ? '✅ صحیح' : '❌ غلط';
+            const statusClass = d.isCorrect ? 'correct' : 'wrong';
+            tableHtml += `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.type}</td>
+                    <td style="text-align:right;font-size:12px;">${d.text}</td>
+                    <td>${userLetter}</td>
+                    <td>${correctLetter}</td>
+                    <td class="${statusClass}">${status}</td>
+                </tr>
+            `;
+        });
+        tableHtml += '</table>';
+        document.getElementById('answerReveal').innerHTML = tableHtml;
+
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+        currentIndex = 0;
+        for (let i = 0; i < totalQuestions; i++) userAnswers[i] = -1;
+        examFinished = false;
+
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('nextBtn').disabled = true;
+        document.getElementById('nextBtn').textContent = 'بعدی ➜';
+
+        renderQuestion(0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    //  اسکرول به بالا
+    // ============================================================
+    window.onscroll = function() {
+        const btn = document.getElementById('scrollTopBtn');
+        if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+            btn.style.display = 'flex';
+        } else {
+            btn.style.display = 'none';
+        }
+    };
+
+    // ============================================================
+    //  شروع
+    // ============================================================
+    renderQuestion(0);
+</script>
+
+</body>
+</html>
